@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heavenly Travels - Divine Bus Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a237e;
+            --primary-light: #283593;
+            --secondary: #ff9800;
+            --secondary-dark: #f57c00;
+            --accent: #4a148c;
+            --light: #f5f5f5;
+            --dark: #212121;
+            --gray: #757575;
+            --light-gray: #e0e0e0;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 15px;
+        }
+        
+        .btn:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-secondary {
+            background: var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-light);
+        }
+        
+        /* Header Styles - FIXED */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+        
+        .nav-links a.active:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: var(--white);
+            cursor: pointer;
+        }
+        
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(rgba(26, 35, 126, 0.85), rgba(26, 35, 126, 0.9)), 
+                        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero-banner h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-banner p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .offer-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            font-size: 18px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Booking Form - FIXED */
+        .booking-form {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: -40px;
+            position: relative;
+            z-index: 100;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .form-title {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 22px;
+            text-align: center;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            font-size: 15px;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(26, 35, 126, 0.2);
+        }
+        
+        .form-btn {
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        /* Offers Section */
+        .offers-section {
+            padding: 60px 0;
+            background-color: var(--white);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+            font-size: 32px;
+        }
+        
+        .offer-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .offer-card {
+            background: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .offer-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .offer-content {
+            padding: 20px;
+        }
+        
+        .offer-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        /* Top Routes */
+        .routes-section {
+            padding: 60px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .route-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .route-tag {
+            background: var(--white);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            color: var(--primary);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .route-tag:hover, .route-tag.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .route-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .route-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .route-info {
+            padding: 20px;
+        }
+        
+        .route-info h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .route-info p {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        /* Amenities */
+        .amenities-section {
+            padding: 60px 0;
+            background-color: var(--white);
+        }
+        
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+        }
+        
+        .amenity-item {
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            background: #f9f9f9;
+            transition: var(--transition);
+        }
+        
+        .amenity-item:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+        
+        .amenity-item:hover h4, .amenity-item:hover p {
+            color: var(--white);
+        }
+        
+        .amenity-icon {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .amenity-item h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .amenity-item p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        /* FAQ - FIXED */
+        .faq-section {
+            padding: 60px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .faq-question {
+            background: var(--white);
+            padding: 18px 20px;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .faq-question:hover {
+            background: #f0f0f0;
+        }
+        
+        .faq-question i {
+            transition: var(--transition);
+        }
+        
+        .faq-answer {
+            background: var(--white);
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-answer.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .faq-answer p {
+            color: var(--gray);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .footer-col p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 18px;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        /* Responsive - FIXED */
+        @media (max-width: 992px) {
+            .hero-banner h1 {
+                font-size: 36px;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+                margin-left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-banner {
+                padding: 60px 0;
+            }
+            
+            .hero-banner h1 {
+                font-size: 32px;
+            }
+            
+            .booking-form {
+                padding: 20px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .form-group {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-banner h1 {
+                font-size: 28px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .offer-cards, .route-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .route-tags {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .route-tag {
+                flex-shrink: 0;
+            }
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid var(--secondary);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Validation Error Styles */
+        .error-message {
+            color: #f44336;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .form-control.error {
+            border-color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-bus"></i>
+                HEAVENLY<span>TRAVELS</span>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#booking">Book Bus</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#routes">Routes</a></li>
+                <li><a href="#amenities">Amenities</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner" id="booking">
+        <div class="container">
+            <div class="offer-badge">15% off on all bookings</div>
+            <h1>Divine Journeys Begin with Heavenly Offers!</h1>
+            <p>Experience comfort, safety, and divine service with Heavenly Travels. Book your spiritual journey today!</p>
+            
+            <div class="booking-form">
+                <h3 class="form-title">Book Your Divine Journey</h3>
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="from-city">From City</label>
+                            <select class="form-control" id="from-city" required>
+                                <option value="">Please Select From City</option>
+                                <option value="bangalore">Bangalore</option>
+                                <option value="mumbai">Mumbai</option>
+                                <option value="pune">Pune</option>
+                                <option value="hyderabad">Hyderabad</option>
+                                <option value="goa">Goa</option>
+                                <option value="chennai">Chennai</option>
+                                <option value="delhi">Delhi</option>
+                                <option value="kolkata">Kolkata</option>
+                            </select>
+                            <div class="error-message" id="fromCityError">Please select a departure city</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="to-city">To City</label>
+                            <select class="form-control" id="to-city" required>
+                                <option value="">Please Select Destination</option>
+                                <option value="goa">Goa</option>
+                                <option value="bangalore">Bangalore</option>
+                                <option value="mumbai">Mumbai</option>
+                                <option value="pune">Pune</option>
+                                <option value="hyderabad">Hyderabad</option>
+                                <option value="chennai">Chennai</option>
+                                <option value="delhi">Delhi</option>
+                                <option value="kolkata">Kolkata</option>
+                            </select>
+                            <div class="error-message" id="toCityError">Please select a destination city</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="journey-date">Journey Date</label>
+                            <input type="date" class="form-control" id="journey-date" required>
+                            <div class="error-message" id="dateError">Please select a valid journey date</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-btn">
+                        <button type="submit" class="btn" id="searchBtn">Search Buses</button>
+                        <div class="spinner" id="loadingSpinner"></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="offers-section" id="offers">
+        <div class="container">
+            <h2 class="section-title">Heavenly Offers and Travel Deals</h2>
+            <p style="text-align: center; margin-bottom: 40px; color: var(--gray); max-width: 800px; margin-left: auto; margin-right: auto;">
+                Make your journey better with our latest offers, deals, and rewards. Enjoy divine discounts on your spiritual travels.
+            </p>
+            
+            <div class="offer-cards">
+                <div class="offer-card">
+                    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Weekend Getaway" class="offer-img">
+                    <div class="offer-content">
+                        <h3>Weekend Divine Getaway</h3>
+                        <p>Special discounts on weekend travels to spiritual destinations. Book now and save up to 20%.</p>
+                        <button class="btn btn-secondary offer-book-btn" data-offer="weekend">Book Now</button>
+                    </div>
+                </div>
+                
+                <div class="offer-card">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Group Discount" class="offer-img">
+                    <div class="offer-content">
+                        <h3>Group Pilgrimage Discount</h3>
+                        <p>Travel with your spiritual group and enjoy special group rates. Perfect for religious tours.</p>
+                        <button class="btn btn-secondary offer-book-btn" data-offer="group">Book Now</button>
+                    </div>
+                </div>
+                
+                <div class="offer-card">
+                    <img src="https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Early Bird" class="offer-img">
+                    <div class="offer-content">
+                        <h3>Early Bird Divine Offer</h3>
+                        <p>Book your spiritual journey 30 days in advance and get 25% off on all routes.</p>
+                        <button class="btn btn-secondary offer-book-btn" data-offer="early-bird">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Routes -->
+    <section class="routes-section" id="routes">
+        <div class="container">
+            <h2 class="section-title">Top Spiritual Routes Covered</h2>
+            <p style="text-align: center; margin-bottom: 40px; color: var(--gray); max-width: 800px; margin-left: auto; margin-right: auto;">
+                Super discounts and divine rewards after every spiritual journey.
+            </p>
+            
+            <div class="route-tags">
+                <div class="route-tag active" data-route="all">All Routes</div>
+                <div class="route-tag" data-route="south">South India</div>
+                <div class="route-tag" data-route="west">West India</div>
+                <div class="route-tag" data-route="north">North India</div>
+                <div class="route-tag" data-route="east">East India</div>
+            </div>
+            
+            <div class="route-cards" id="routeCards">
+                <!-- Routes will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities -->
+    <section class="amenities-section" id="amenities">
+        <div class="container">
+            <h2 class="section-title">Your Divine Travel Experience</h2>
+            <p style="text-align: center; margin-bottom: 50px; color: var(--gray); max-width: 800px; margin-left: auto; margin-right: auto;">
+                We go the extra mile to ensure you have a heavenly experience throughout your journey.
+            </p>
+            
+            <div class="amenities-grid">
+                <div class="amenity-item">
+                    <div class="amenity-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4>E-Ticket</h4>
+                    <p>Digital tickets for hassle-free boarding</p>
+                </div>
+                
+                <div class="amenity-item">
+                    <div class="amenity-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Safe Travel</h4>
+                    <p>Priority on safety with trained drivers</p>
+                </div>
+                
+                <div class="amenity-item">
+                    <div class="amenity-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h4>Sanitized Buses</h4>
+                    <p>Deep cleaned buses after every trip</p>
+                </div>
+                
+                <div class="amenity-item">
+                    <div class="amenity-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h4>Live Tracking</h4>
+                    <p>Real-time bus tracking for peace of mind</p>
+                </div>
+                
+                <div class="amenity-item">
+                    <div class="amenity-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h4>Charging Points</h4>
+                    <p>USB ports available at every seat</p>
+                </div>
+                
+                <div class="amenity-item">
+                    <div class="amenity-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h4>Spiritual Reading</h4>
+                    <p>Religious texts and magazines provided</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">FAQs About Heavenly Travels</h2>
+            <p style="text-align: center; margin-bottom: 50px; color: var(--gray); max-width: 800px; margin-left: auto; margin-right: auto;">
+                Find answers to commonly asked questions about booking and traveling with Heavenly Travels.
+            </p>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How can I book a bus ticket with Heavenly Travels?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can book tickets through our website, mobile app, or by visiting our booking counters. Online booking is the fastest method with instant confirmation.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What amenities are available on Heavenly Travels buses?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our buses are equipped with AC, comfortable seating/sleeping berths, charging points, reading lights, blankets, and live tracking facilities.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is there a customer care number for Heavenly Travels?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, you can reach our customer care at 1-800-HEAVENLY (1-800-432-8365) for any queries or assistance with your booking.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I cancel my ticket and get a refund?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, tickets can be cancelled through our website or app. Refunds are processed based on our cancellation policy and credited to the original payment method.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do I need to print my e-ticket?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No, you can show the e-ticket on your mobile device along with a valid ID proof for boarding the bus.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Heavenly Travels</h3>
+                    <p>Experience divine journeys with comfort, safety, and heavenly service. We connect you to spiritual destinations across India.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#booking">Book Bus</a></li>
+                        <li><a href="#offers">Offers & Deals</a></li>
+                        <li><a href="#routes">Routes & Destinations</a></li>
+                        <li><a href="#amenities">Amenities</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Divine Plaza, Bangalore, India</p>
+                    <p><i class="fas fa-phone" style="margin-right: 10px;"></i> 1-800-HEAVENLY</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> support@heavenlytravels.com</p>
+                    <p><i class="fas fa-clock" style="margin-right: 10px;"></i> 24/7 Customer Support</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Heavenly Travels. All rights reserved. | Designed for divine journeys</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const bookingForm = document.getElementById('bookingForm');
+        const searchBtn = document.getElementById('searchBtn');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const fromCitySelect = document.getElementById('from-city');
+        const toCitySelect = document.getElementById('to-city');
+        const journeyDateInput = document.getElementById('journey-date');
+        const routeTags = document.querySelectorAll('.route-tag');
+        const routeCardsContainer = document.getElementById('routeCards');
+        const offerBookBtns = document.querySelectorAll('.offer-book-btn');
+        const faqQuestions = document.querySelectorAll('.faq-question');
+
+        // Routes Data
+        const routesData = {
+            all: [
+                { 
+                    from: 'Mumbai', 
+                    to: 'Goa', 
+                    via: 'Mumbai, Pune, Satara, Karad, Kolhapur, Goa',
+                    description: 'Experience the coastal beauty on your way to divine beaches.'
+                },
+                { 
+                    from: 'Bangalore', 
+                    to: 'Chennai', 
+                    via: 'Hosur, Krishnagiri, Vellore',
+                    description: 'Connect to the cultural and spiritual heart of Tamil Nadu.'
+                },
+                { 
+                    from: 'Delhi', 
+                    to: 'Haridwar', 
+                    via: 'Ghaziabad, Meerut, Muzaffarnagar',
+                    description: 'Embark on a pilgrimage to the holy Ganges.'
+                },
+                { 
+                    from: 'Hyderabad', 
+                    to: 'Tirupati', 
+                    via: 'Kurnool, Kadapa, Tirupati',
+                    description: 'Journey to one of the most sacred temples in India.'
+                },
+                { 
+                    from: 'Kolkata', 
+                    to: 'Purī', 
+                    via: 'Kharagpur, Balasore, Bhubaneswar',
+                    description: 'Visit the famous Jagannath Temple on the Bay of Bengal.'
+                },
+                { 
+                    from: 'Ahmedabad', 
+                    to: 'Dwarka', 
+                    via: 'Rajkot, Jamnagar, Dwarka',
+                    description: 'Travel to the sacred city of Lord Krishna.'
+                }
+            ],
+            south: [
+                { 
+                    from: 'Bangalore', 
+                    to: 'Chennai', 
+                    via: 'Hosur, Krishnagiri, Vellore',
+                    description: 'Connect to the cultural and spiritual heart of Tamil Nadu.'
+                },
+                { 
+                    from: 'Hyderabad', 
+                    to: 'Tirupati', 
+                    via: 'Kurnool, Kadapa, Tirupati',
+                    description: 'Journey to one of the most sacred temples in India.'
+                },
+                { 
+                    from: 'Chennai', 
+                    to: 'Madurai', 
+                    via: 'Tiruchirappalli, Dindigul, Madurai',
+                    description: 'Visit the magnificent Meenakshi Temple.'
+                }
+            ],
+            west: [
+                { 
+                    from: 'Mumbai', 
+                    to: 'Goa', 
+                    via: 'Mumbai, Pune, Satara, Karad, Kolhapur, Goa',
+                    description: 'Experience the coastal beauty on your way to divine beaches.'
+                },
+                { 
+                    from: 'Ahmedabad', 
+                    to: 'Dwarka', 
+                    via: 'Rajkot, Jamnagar, Dwarka',
+                    description: 'Travel to the sacred city of Lord Krishna.'
+                },
+                { 
+                    from: 'Pune', 
+                    to: 'Shirdi', 
+                    via: 'Ahmednagar, Shirdi',
+                    description: 'Pilgrimage to the Sai Baba temple.'
+                }
+            ],
+            north: [
+                { 
+                    from: 'Delhi', 
+                    to: 'Haridwar', 
+                    via: 'Ghaziabad, Meerut, Muzaffarnagar',
+                    description: 'Embark on a pilgrimage to the holy Ganges.'
+                },
+                { 
+                    from: 'Delhi', 
+                    to: 'Amritsar', 
+                    via: 'Sonipat, Panipat, Ambala, Jalandhar',
+                    description: 'Visit the Golden Temple, a spiritual marvel.'
+                },
+                { 
+                    from: 'Jaipur', 
+                    to: 'Ajmer', 
+                    via: 'Kishangarh, Ajmer',
+                    description: 'Pay respects at the Dargah Sharif.'
+                }
+            ],
+            east: [
+                { 
+                    from: 'Kolkata', 
+                    to: 'Purī', 
+                    via: 'Kharagpur, Balasore, Bhubaneswar',
+                    description: 'Visit the famous Jagannath Temple on the Bay of Bengal.'
+                },
+                { 
+                    from: 'Kolkata', 
+                    to: 'Varanasi', 
+                    via: 'Dhanbad, Sasaram, Varanasi',
+                    description: 'Experience spirituality on the banks of the Ganges.'
+                },
+                { 
+                    from: 'Guwahati', 
+                    to: 'Tawang', 
+                    via: 'Tezpur, Bomdila, Tawang',
+                    description: 'Journey to the beautiful Tawang Monastery.'
+                }
+            ]
+        };
+
+        // Initialize the website
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date for journey date to today
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            const todayFormatted = today.toISOString().split('T')[0];
+            const tomorrowFormatted = tomorrow.toISOString().split('T')[0];
+            
+            journeyDateInput.setAttribute('min', todayFormatted);
+            journeyDateInput.value = tomorrowFormatted;
+            
+            // Load initial routes
+            loadRoutes('all');
+            
+            // Initialize first FAQ as open
+            if (faqQuestions.length > 0) {
+                const firstAnswer = faqQuestions[0].nextElementSibling;
+                const firstIcon = faqQuestions[0].querySelector('i');
+                firstAnswer.classList.add('active');
+                firstIcon.style.transform = 'rotate(180deg)';
+            }
+        });
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            
+            // Change icon
+            const icon = this.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Booking Form Submission
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Reset error states
+            resetErrors();
+            
+            // Get form values
+            const fromCity = fromCitySelect.value;
+            const toCity = toCitySelect.value;
+            const journeyDate = journeyDateInput.value;
+            
+            let isValid = true;
+            
+            // Validate from city
+            if (!fromCity) {
+                showError('fromCityError', 'Please select a departure city');
+                fromCitySelect.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate to city
+            if (!toCity) {
+                showError('toCityError', 'Please select a destination city');
+                toCitySelect.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate date
+            if (!journeyDate) {
+                showError('dateError', 'Please select a journey date');
+                journeyDateInput.classList.add('error');
+                isValid = false;
+            }
+            
+            // Check if from and to cities are the same
+            if (fromCity && toCity && fromCity === toCity) {
+                showError('toCityError', 'Departure and destination cannot be the same');
+                toCitySelect.classList.add('error');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Show loading spinner
+                searchBtn.style.display = 'none';
+                loadingSpinner.style.display = 'block';
+                
+                // Simulate API call
+                setTimeout(function() {
+                    // Hide loading spinner
+                    searchBtn.style.display = 'inline-block';
+                    loadingSpinner.style.display = 'none';
+                    
+                    // Show success message
+                    alert(`Searching buses from ${fromCitySelect.options[fromCitySelect.selectedIndex].text} to ${toCitySelect.options[toCitySelect.selectedIndex].text} on ${formatDate(journeyDate)}...\n\nThis would connect to backend in a real application.`);
+                    
+                    // In a real application, you would redirect to search results page
+                    // window.location.href = `/search?from=${fromCity}&to=${toCity}&date=${journeyDate}`;
+                }, 1500);
+            }
+        });
+
+        // Route Tags Selection
+        routeTags.forEach(tag => {
+            tag.addEventListener('click', function() {
+                // Remove active class from all tags
+                routeTags.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tag
+                this.classList.add('active');
+                
+                // Load routes for selected category
+                const routeType = this.getAttribute('data-route');
+                loadRoutes(routeType);
+            });
+        });
+
+        // Offer Book Buttons
+        offerBookBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const offerType = this.getAttribute('data-offer');
+                
+                // Set form values based on offer
+                if (offerType === 'weekend') {
+                    fromCitySelect.value = 'mumbai';
+                    toCitySelect.value = 'goa';
+                    
+                    // Set date to next Saturday
+                    const nextSaturday = getNextDayOfWeek(6); // 6 = Saturday
+                    journeyDateInput.value = nextSaturday;
+                    
+                    alert('Weekend getaway offer applied! Route set to Mumbai → Goa for next weekend.');
+                } else if (offerType === 'group') {
+                    alert('Group pilgrimage discount selected! Please call 1-800-HEAVENLY for group booking assistance.');
+                } else if (offerType === 'early-bird') {
+                    // Set date to 30 days from now
+                    const futureDate = new Date();
+                    futureDate.setDate(futureDate.getDate() + 30);
+                    journeyDateInput.value = futureDate.toISOString().split('T')[0];
+                    
+                    alert('Early bird offer applied! Please select a date at least 30 days in advance to get 25% discount.');
+                }
+                
+                // Scroll to booking form
+                document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // FAQ Toggle
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                // Toggle active class
+                answer.classList.toggle('active');
+                
+                // Rotate icon
+                if (answer.classList.contains('active')) {
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+
+        // Helper Functions
+        function loadRoutes(routeType) {
+            const routes = routesData[routeType] || routesData.all;
+            
+            // Clear current routes
+            routeCardsContainer.innerHTML = '';
+            
+            // Add routes to container
+            routes.forEach(route => {
+                const routeCard = document.createElement('div');
+                routeCard.className = 'route-card';
+                routeCard.innerHTML = `
+                    <div class="route-info">
+                        <h3>${route.from} to ${route.to}</h3>
+                        <p><strong>Via:</strong> ${route.via}</p>
+                        <p>${route.description}</p>
+                        <button class="btn route-book-btn">Book Now</button>
+                    </div>
+                `;
+                
+                routeCardsContainer.appendChild(routeCard);
+            });
+            
+            // Add event listeners to new route book buttons
+            document.querySelectorAll('.route-book-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const routeInfo = this.closest('.route-info');
+                    const routeTitle = routeInfo.querySelector('h3').textContent;
+                    
+                    // Parse from and to cities from route title
+                    const cities = routeTitle.split(' to ');
+                    if (cities.length === 2) {
+                        const fromCity = cities[0].trim().toLowerCase();
+                        const toCity = cities[1].trim().toLowerCase();
+                        
+                        // Set form values
+                        fromCitySelect.value = fromCity;
+                        toCitySelect.value = toCity;
+                        
+                        // Scroll to booking form
+                        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+                        
+                        alert(`Route ${routeTitle} selected! Please select your journey date and click "Search Buses".`);
+                    }
+                });
+            });
+        }
+
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        function resetErrors() {
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            document.querySelectorAll('.form-control.error').forEach(el => {
+                el.classList.remove('error');
+            });
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+
+        function getNextDayOfWeek(dayOfWeek) {
+            const today = new Date();
+            const result = new Date(today);
+            
+            result.setDate(today.getDate() + ((7 + dayOfWeek - today.getDay()) % 7));
+            
+            // If the day is today, get next week
+            if (result <= today) {
+                result.setDate(result.getDate() + 7);
+            }
+            
+            return result.toISOString().split('T')[0];
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    e.preventDefault();
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
